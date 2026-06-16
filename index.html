@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>홍나현 - 나현이의의 디지털 기록관</title>
+    <style>
+        /* ============================================
+           1. CSS 초기화 및 변수 설정
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* 색상 정의 - 녹차색 계열 + 크림 화이트 + 두산 악센트 */
+            --primary-green: #2d5a4a;      /* 딥 녹차색 */
+            --light-green: #3d7a5a;        /* 밝은 녹차색 */
+            --cream-white: #f5f1e8;        /* 크림 화이트 */
+            --dark-text: #2b2b2b;          /* 어두운 텍스트 */
+            --gold-accent: #d4af37;        /* 골드 포인트 */
+            --light-gold: #e8d4a0;         /* 밝은 골드 */
+            --accent-red: #d62026;         /* 두산 빨강 */
+            --shadow-light: rgba(45, 90, 74, 0.08);
+            --shadow-medium: rgba(45, 90, 74, 0.15);
+            --shadow-dark: rgba(45, 90, 74, 0.25);
+            
+            /* 타이포그래피 */
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-display: Georgia, 'Times New Roman', serif;
+            
+            /* 간격 */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 3rem;
+            --spacing-xl: 4rem;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--cream-white);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============================================
+           2. 배경 입자 효과
+           ============================================ */
+        .particle-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, var(--light-gold) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.25;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        .particle:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            right: 5%;
+            animation-delay: 5s;
+        }
+
+        .particle:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 10s;
+        }
+
+        .particle:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            top: 30%;
+            right: 20%;
+            animation-delay: 15s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+            }
+            25% {
+                transform: translateY(-30px) translateX(30px);
+            }
+            50% {
+                transform: translateY(-60px) translateX(-20px);
+            }
+            75% {
+                transform: translateY(-30px) translateX(40px);
+            }
+        }
+
+        /* ============================================
+           3. 메인 컨테이너 및 레이아웃
+           ============================================ */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        section {
+            padding: var(--spacing-xl) var(--spacing-md);
+            position: relative;
+        }
+
+        /* ============================================
+           4. Hero Section 스타일
+           ============================================ */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            color: var(--cream-white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            margin-bottom: var(--spacing-lg);
+            font-weight: 300;
+            line-height: 1.8;
+            opacity: 0.95;
+            min-height: 2em;
+        }
+
+        /* 타이핑 애니메이션 */
+        .typing-effect {
+            display: inline-block;
+            min-height: 1.5em;
+            border-right: 3px solid var(--gold-accent);
+            padding-right: 8px;
+            animation: typing-blink 0.7s step-end infinite;
+            font-weight: 400;
+        }
+
+        @keyframes typing-blink {
+            0%, 49% {
+                border-right-color: var(--gold-accent);
+            }
+            50%, 100% {
+                border-right-color: transparent;
+            }
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: var(--spacing-lg);
+            padding: var(--spacing-sm) var(--spacing-lg);
+            background: var(--cream-white);
+            color: var(--primary-green);
+            border: 2px solid var(--cream-white);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-decoration: none;
+            font-size: 1rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-button:hover {
+            background: transparent;
+            color: var(--cream-white);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        /* ============================================
+           5. 공용 카드 스타일 (Glassmorphism)
+           ============================================ */
+        .card {
+            background: rgba(245, 241, 232, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            padding: var(--spacing-lg);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 10px 35px var(--shadow-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.08), transparent);
+            transition: left 0.6s ease;
+            z-index: 0;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 50px var(--shadow-medium);
+            background: rgba(245, 241, 232, 0.95);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================
+           6. Section 제목 스타일
+           ============================================ */
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--primary-green);
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--light-green);
+            margin-bottom: var(--spacing-lg);
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-top: var(--spacing-md);
+        }
+
+        /* ============================================
+           7. About Me Section
+           ============================================ */
+        #about {
+            background: linear-gradient(180deg, var(--cream-white) 0%, rgba(61, 122, 90, 0.03) 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .info-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .info-icon {
+            width: 85px;
+            height: 85px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            box-shadow: 0 12px 35px var(--shadow-medium);
+            transition: all 0.4s ease;
+        }
+
+        .info-card:hover .info-icon {
+            transform: scale(1.12) rotate(8deg);
+            box-shadow: 0 18px 45px var(--shadow-dark);
+        }
+
+        .info-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary-green);
+        }
+
+        .info-content {
+            color: var(--dark-text);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           8. Profile Card (메인 자기소개)
+           ============================================ */
+        .profile-card {
+            background: rgba(245, 241, 232, 0.9);
+            backdrop-filter: blur(15px);
+            border: 2px solid var(--gold-accent);
+            border-radius: 25px;
+            padding: var(--spacing-lg);
+            max-width: 700px;
+            margin: var(--spacing-lg) auto;
+            text-align: center;
+            box-shadow: 0 15px 50px var(--shadow-medium);
+        }
+
+        .profile-name {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            color: var(--primary-green);
+            margin-bottom: var(--spacing-sm);
+            font-weight: 700;
+        }
+
+        .profile-quote {
+            font-size: 1.2rem;
+            color: var(--light-green);
+            font-style: italic;
+            margin: var(--spacing-md) 0;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .profile-separator {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+            margin: var(--spacing-md) auto;
+            border-radius: 2px;
+        }
+
+        .profile-description {
+            font-size: 0.95rem;
+            color: var(--dark-text);
+            margin-top: var(--spacing-md);
+            line-height: 1.8;
+        }
+
+        /* ============================================
+           9. 픽셀 아트 섹션 (안재석)
+           ============================================ */
+        .player-section {
+            background: linear-gradient(135deg, rgba(45, 90, 74, 0.08) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-radius: 25px;
+            padding: var(--spacing-xl);
+            margin: var(--spacing-xl) 0;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 35px var(--shadow-light);
+        }
+
+        .player-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            letter-spacing: 1px;
+        }
+
+        .player-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--spacing-xl);
+            margin: var(--spacing-lg) 0;
+            flex-wrap: wrap;
+        }
+
+        .pixel-player-wrapper {
+            flex: 0 1 350px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .pixel-player {
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+            width: auto;
+            height: 340px;
+            filter: drop-shadow(0 12px 25px var(--shadow-dark));
+            animation: playerBounce 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .pixel-player-wrapper:hover .pixel-player {
+            filter: drop-shadow(0 15px 35px var(--shadow-dark));
+        }
+
+        @keyframes playerBounce {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-18px) rotate(1deg);
+            }
+        }
+
+        .player-info {
+            flex: 1;
+            min-width: 280px;
+            padding: var(--spacing-lg);
+            background: rgba(245, 241, 232, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px var(--shadow-medium);
+        }
+
+        .player-number-badge {
+            display: inline-block;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            color: var(--cream-white);
+            font-size: 2.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px var(--shadow-medium);
+            margin: 0 auto var(--spacing-md);
+        }
+
+        .player-name {
+            font-weight: 700;
+            color: var(--primary-green);
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-sm);
+            text-align: center;
+        }
+
+        .player-position {
+            text-align: center;
+            color: var(--accent-red);
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+            font-size: 1rem;
+        }
+
+        .player-stats {
+            color: var(--dark-text);
+            opacity: 0.85;
+            font-size: 0.95rem;
+            line-height: 2;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .player-stats strong {
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .stat-item {
+            padding: var(--spacing-sm);
+            background: rgba(61, 122, 90, 0.05);
+            border-left: 4px solid var(--gold-accent);
+            border-radius: 8px;
+        }
+
+        /* ============================================
+           10. Timeline Section (학교 경력)
+           ============================================ */
+        #timeline {
+            background: linear-gradient(180deg, rgba(61, 122, 90, 0.03) 0%, var(--cream-white) 100%);
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 850px;
+            margin: var(--spacing-lg) auto;
+            padding: var(--spacing-lg) 0;
+        }
+
+        /* 중앙 라인 */
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-green) 0%, var(--gold-accent) 50%, var(--primary-green) 100%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            margin-bottom: var(--spacing-xl);
+            position: relative;
+            opacity: 0;
+            animation: fadeInTimeline 0.7s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.25s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.55s; }
+
+        @keyframes fadeInTimeline {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 홀수 항목은 왼쪽, 짝수는 오른쪽 */
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: calc(50% + var(--spacing-md));
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: calc(50% + var(--spacing-md));
+            margin-right: 0;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 22px;
+            background: var(--cream-white);
+            border: 5px solid var(--gold-accent);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 0 6px var(--primary-green);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            transform: translateX(-50%) scale(1.2);
+            box-shadow: 0 0 0 8px var(--primary-green), 0 5px 20px var(--shadow-dark);
+        }
+
+        .timeline-content {
+            transition: all 0.4s ease;
+            background: rgba(245, 241, 232, 0.85);
+            padding: var(--spacing-md);
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 8px 25px var(--shadow-light);
+        }
+
+        .timeline-item:hover .timeline-content {
+            transform: scale(1.05);
+            background: rgba(245, 241, 232, 0.95);
+            box-shadow: 0 12px 35px var(--shadow-medium);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .timeline-year {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .timeline-description {
+            color: var(--dark-text);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            opacity: 0.85;
+        }
+
+        /* ============================================
+           11. 가사 섹션 (Lyrics)
+           ============================================ */
+        #lyrics {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            color: var(--cream-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #lyrics::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        .lyrics-container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .lyrics-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+        }
+
+        .lyrics-artist {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: var(--spacing-lg);
+            font-style: italic;
+        }
+
+        .lyrics-text {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            color: var(--light-gold);
+            font-weight: 400;
+            line-height: 2;
+            margin: var(--spacing-xl) 0;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+            animation: lyricsGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes lyricsGlow {
+            0%, 100% {
+                opacity: 0.9;
+                text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                opacity: 1;
+                text-shadow: 3px 3px 15px rgba(212, 175, 55, 0.4);
+            }
+        }
+
+        .lyrics-note {
+            color: var(--cream-white);
+            font-size: 0.95rem;
+            opacity: 0.85;
+            margin-top: var(--spacing-lg);
+            font-style: italic;
+        }
+
+        /* ============================================
+           12. Favorites Section
+           ============================================ */
+        #favorites {
+            background: linear-gradient(180deg, var(--cream-white) 0%, rgba(61, 122, 90, 0.03) 100%);
+        }
+
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+
+        .favorite-item {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            padding: var(--spacing-md);
+            background: rgba(245, 241, 232, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            box-shadow: 0 10px 30px var(--shadow-light);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .favorite-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .favorite-item:hover::before {
+            opacity: 0.08;
+        }
+
+        .favorite-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 18px 45px var(--shadow-medium);
+            background: rgba(245, 241, 232, 0.95);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .favorite-icon {
+            font-size: 3.5rem;
+            margin-bottom: var(--spacing-md);
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .favorite-item:hover .favorite-icon {
+            transform: scale(1.25) rotate(-12deg);
+        }
+
+        .favorite-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary-green);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .favorite-description {
+            font-size: 0.85rem;
+            color: var(--dark-text);
+            margin-top: var(--spacing-sm);
+            text-align: center;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================
+           13. Footer
+           ============================================ */
+        footer {
+            background: var(--primary-green);
+            color: var(--cream-white);
+            text-align: center;
+            padding: var(--spacing-lg) var(--spacing-md);
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer a {
+            color: var(--gold-accent);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ============================================
+           14. 스크롤 애니메이션
+           ============================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           15. 반응형 디자인
+           ============================================ */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 var(--spacing-md);
+            }
+
+            section {
+                padding: var(--spacing-xl) var(--spacing-md);
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --spacing-xl: 2.5rem;
+                --spacing-lg: 2rem;
+                --spacing-md: 1.5rem;
+            }
+
+            section {
+                padding: var(--spacing-lg) var(--spacing-md);
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: var(--spacing-lg);
+            }
+
+            .section-title::after {
+                bottom: -12px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+
+            .favorites-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--spacing-md);
+            }
+
+            .profile-name {
+                font-size: 2rem;
+            }
+
+            .player-container {
+                flex-direction: column;
+                gap: var(--spacing-lg);
+            }
+
+            .pixel-player-wrapper {
+                flex: 0 1 300px;
+            }
+
+            .pixel-player {
+                height: 280px;
+            }
+
+            .player-info {
+                width: 100%;
+            }
+
+            /* 타임라인 모바일 버전 */
+            .timeline-container::before {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 80px;
+                margin-right: 0;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .lyrics-text {
+                font-size: 1.8rem;
+            }
+
+            .player-section {
+                padding: var(--spacing-lg);
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --spacing-lg: 1.5rem;
+                --spacing-md: 1rem;
+            }
+
+            .hero-button {
+                padding: var(--spacing-sm) var(--spacing-md);
+                font-size: 0.9rem;
+            }
+
+            .card {
+                padding: var(--spacing-md);
+            }
+
+            .info-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+
+            .info-title {
+                font-size: 1.1rem;
+            }
+
+            .profile-card {
+                padding: var(--spacing-md);
+            }
+
+            .profile-name {
+                font-size: 1.6rem;
+            }
+
+            .player-title {
+                font-size: 1.4rem;
+            }
+
+            .pixel-player-wrapper {
+                flex: 0 1 250px;
+            }
+
+            .pixel-player {
+                height: 220px;
+            }
+
+            .player-number-badge {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+
+            .player-name {
+                font-size: 1.5rem;
+            }
+
+            .favorites-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .favorite-icon {
+                font-size: 2.8rem;
+            }
+
+            .favorite-title {
+                font-size: 1.1rem;
+            }
+
+            .lyrics-text {
+                font-size: 1.4rem;
+            }
+
+            .timeline-year {
+                font-size: 1.2rem;
+            }
+
+            .timeline-title {
+                font-size: 1.1rem;
+            }
+
+            .timeline-description {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* ============================================
+           16. 스크롤바 커스터마이징
+           ============================================ */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream-white);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary-green) 0%, var(--gold-accent) 100%);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-green);
+        }
+
+        /* ============================================
+           17. 추가 애니메이션
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         배경 입자 효과
+         ============================================ -->
+    <div class="particle-background">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- ============================================
+         Hero Section - 첫 번째 인상
+         ============================================ -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">홍나현</h1>
+                <p class="hero-subtitle">
+                    <span class="typing-effect"></span>
+                </p>
+                <a href="#about" class="hero-button">내 이야기 탐색하기</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         About Me Section - 자기소개
+         ============================================ -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">About Me</h2>
+            <p class="section-subtitle fade-in">야구와 역사를 사랑하는 학생</p>
+
+            <!-- 프로필 카드 -->
+            <div class="card profile-card fade-in">
+                <div class="profile-name">홍나현 ⚾</div>
+                <div class="profile-separator"></div>
+                <div class="profile-quote">
+                    "역사책은 읽고, 야구는 보고, 인생은 물 흐르듯."
+                </div>
+                <div class="profile-description">
+                    활동적이고 긍정적인 에너지를 가진 학생입니다. 두산 베어스의 열혈 팬이며, 특히 안재석 선수를 응원합니다! 
+                    국제학교에서의 경험과 여러 학교에서의 성장을 바탕으로 넓은 시각을 가지고 있습니다.
+                </div>
+            </div>
+
+            <!-- 안재석 선수 섹션 -->
+            <div class="player-section fade-in">
+                <div class="player-title">⭐ MY FAVORITE PLAYER ⭐</div>
+                <div class="player-container">
+                    <div class="pixel-player-wrapper">
+                        <svg class="pixel-player" viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+                            <!-- 배경 -->
+                            <defs>
+                                <style>
+                                    .pixel-skin { fill: #e8c39b; }
+                                    .pixel-uniform { fill: #2d5a4a; }
+                                    .pixel-skin-dark { fill: #d4af37; }
+                                    .pixel-black { fill: #2b2b2b; }
+                                    .pixel-red { fill: #d62026; }
+                                </style>
+                            </defs>
+                            
+                            <!-- 헬멧 -->
+                            <rect x="32" y="6" width="36" height="11" class="pixel-uniform" stroke="#000" stroke-width="1"/>
+                            <rect x="32" y="6" width="6" height="6" fill="#ffd700"/>
+                            
+                            <!-- 얼굴 -->
+                            <rect x="35" y="17" width="30" height="26" class="pixel-skin" stroke="#000" stroke-width="1"/>
+                            <!-- 눈 -->
+                            <circle cx="42" cy="23" r="2.5" class="pixel-black"/>
+                            <circle cx="58" cy="23" r="2.5" class="pixel-black"/>
+                            <!-- 입 -->
+                            <path d="M 45 31 Q 50 33 55 31" stroke="#000" stroke-width="1" fill="none"/>
+                            
+                            <!-- 유니폼 (녹차색) -->
+                            <rect x="28" y="43" width="44" height="40" class="pixel-uniform" stroke="#000" stroke-width="1"/>
+                            <!-- 빨간 줄무늬 -->
+                            <rect x="28" y="56" width="44" height="3" class="pixel-red"/>
+                            <rect x="28" y="71" width="44" height="3" class="pixel-red"/>
+                            
+                            <!-- 번호 62 -->
+                            <text x="38" y="75" font-size="10" font-weight="bold" fill="#ffd700" font-family="Arial">6</text>
+                            <text x="56" y="75" font-size="10" font-weight="bold" fill="#ffd700" font-family="Arial">2</text>
+                            
+                            <!-- 팔 (배팅 준비 자세) -->
+                            <rect x="8" y="50" width="20" height="6" fill="#8b7355" stroke="#000" stroke-width="1" transform="rotate(-35 18 53)"/>
+                            <rect x="72" y="50" width="18" height="6" class="pixel-skin" stroke="#000" stroke-width="1"/>
+                            
+                            <!-- 다리 -->
+                            <rect x="36" y="83" width="7" height="28" class="pixel-black" stroke="#000" stroke-width="1"/>
+                            <rect x="57" y="83" width="7" height="28" class="pixel-black" stroke="#000" stroke-width="1"/>
+                            
+                            <!-- 신발 -->
+                            <rect x="34" y="111" width="10" height="6" class="pixel-black" stroke="#000" stroke-width="1"/>
+                            <rect x="56" y="111" width="10" height="6" class="pixel-black" stroke="#000" stroke-width="1"/>
+                        </svg>
+                    </div>
+
+                    <div class="player-info">
+                        <div class="player-number-badge">62</div>
+                        <div class="player-name">안재석</div>
+                        <div class="player-position">유격수 | 3루수 | 21년 1차 지명</div>
+                        <div class="player-stats">
+                            <div class="stat-item">
+                                <strong>⚾ 팀</strong><br>
+                                두산 베어스 #62
+                            </div>
+                            <div class="stat-item">
+                                <strong>🏃 특기</strong><br>
+                                뛰어난 수비력, 빠른 발 기술
+                            </div>
+                            <div class="stat-item">
+                                <strong>💪 성향</strong><br>
+                                강한 정신력, 경기를 좌우하는 플레이
+                            </div>
+                            <div class="stat-item">
+                                <strong>❤️</strong><br>
+                                안재석 선수를 응원합니다!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 기본 정보 카드 -->
+            <div class="about-grid">
+                <div class="card info-card fade-in">
+                    <div class="info-icon">⚾</div>
+                    <div class="info-title">최고의 취미</div>
+                    <div class="info-content">야구 경기 관전</div>
+                </div>
+
+                <div class="card info-card fade-in">
+                    <div class="info-icon">🏃</div>
+                    <div class="info-title">특기</div>
+                    <div class="info-content">운동과 체육 활동</div>
+                </div>
+
+                <div class="card info-card fade-in">
+                    <div class="info-icon">🌍</div>
+                    <div class="info-title">국제 경험</div>
+                    <div class="info-content">중국 닝보 국제학교</div>
+                </div>
+
+                <div class="card info-card fade-in">
+                    <div class="info-icon">📚</div>
+                    <div class="info-title">관심사</div>
+                    <div class="info-content">현대사, 역사 탐구</div>
+                </div>
+
+                <div class="card info-card fade-in">
+                    <div class="info-icon">💡</div>
+                    <div class="info-title">성격</div>
+                    <div class="info-content">활동적, 긍정적, 친근함</div>
+                </div>
+
+                <div class="card info-card fade-in">
+                    <div class="info-icon">🎵</div>
+                    <div class="info-title">좋아하는 노래</div>
+                    <div class="info-content">"질투" - 최경식</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Timeline Section - 학교 경력
+         ============================================ -->
+    <section id="timeline">
+        <div class="container">
+            <h2 class="section-title fade-in">My Journey 🎓</h2>
+            <p class="section-subtitle fade-in">학교를 통한 성장과 경험</p>
+
+            <div class="timeline-container">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2012-2016</div>
+                        <div class="timeline-title">AIAN (Bay Run International Academy)</div>
+                        <div class="timeline-description">
+                            중국 닝보의 국제학교에서 글로벌한 교육을 받으며 국제적 감각과 영어 능력을 키웠습니다. 
+                            다양한 문화와 배경의 학생들과 함께 성장했습니다.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2016-2022</div>
+                        <div class="timeline-title">동래초등학교</div>
+                        <div class="timeline-description">
+                            부산에서 초등학교 시절을 보냈습니다. 건강하고 활동적인 학생으로서 
+                            많은 친구들과 추억을 만들며 기초를 다졌습니다.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2022-2025</div>
+                        <div class="timeline-title">브니엘예술중학교</div>
+                        <div class="timeline-description">
+                            예술과 학문의 조화 속에서 창의성을 발전시켰습니다. 
+                            다양한 활동과 경험을 통해 나의 관심사를 발견했습니다.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2025-현재</div>
+                        <div class="timeline-title">한영외국어고등학교</div>
+                        <div class="timeline-description">
+                            외국어 교육의 중심 속에서 언어 능력을 고도화하고 있습니다. 
+                            야구와 역사에 대한 열정을 유지하며 나의 꿈을 향해 성장 중입니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Lyrics Section - 최경식 질투
+         ============================================ -->
+    <section id="lyrics">
+        <div class="container">
+            <div class="lyrics-container fade-in">
+                <div class="lyrics-label">내가 가장 좋아하는 노래 💜</div>
+                <div class="lyrics-artist">"질투" - 최경식</div>
+                <div class="lyrics-text">
+                    "넌 대체 누굴 보고 있는거야?"
+                </div>
+                <div class="lyrics-note">
+                    이 노래가 주는 감정적 울림이 정말 좋습니다 💙
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Favorites Section - 취향
+         ============================================ -->
+    <section id="favorites">
+        <div class="container">
+            <h2 class="section-title fade-in">My Favorites ✨</h2>
+            <p class="section-subtitle fade-in">나를 행복하게 만드는 것들</p>
+
+            <div class="favorites-grid">
+                <div class="card favorite-item fade-in">
+                    <div class="favorite-icon">⚾</div>
+                    <div class="favorite-title">야구 경기</div>
+                    <div class="favorite-description">매 순간의 긴장감과 역전의 가능성</div>
+                </div>
+
+                <div class="card favorite-item fade-in">
+                    <div class="favorite-icon">🐻</div>
+                    <div class="favorite-title">두산 베어스</div>
+                    <div class="favorite-description">열정적인 팬들과 함께하는 응원</div>
+                </div>
+
+                <div class="card favorite-item fade-in">
+                    <div class="favorite-icon">⭐</div>
+                    <div class="favorite-title">안재석 선수</div>
+                    <div class="favorite-description">뛰어난 수비력과 강한 정신력</div>
+                </div>
+
+                <div class="card favorite-item fade-in">
+                    <div class="favorite-icon">📚</div>
+                    <div class="favorite-title">역사 탐구</div>
+                    <div class="favorite-description">과거를 통해 미래를 배우기</div>
+                </div>
+
+                <div class="card favorite-item fade-in">
+                    <div class="favorite-icon">✍️</div>
+                    <div class="favorite-title">회고록 읽기</div>
+                    <div class="favorite-description">역사 인물들의 생생한 증언</div>
+                </div>
+
+                <div class="card favorite-item fade-in">
+                    <div class="favorite-icon">🎵</div>
+                    <div class="favorite-title">음악 감상</div>
+                    <div class="favorite-description">감정을 담은 가사와 멜로디</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         Footer
+         ============================================ -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 홍나현 | 야구 팬 | 역사 탐구자</p>
+            <p style="margin-top: var(--spacing-sm); opacity: 0.85;">안재석 선수를 응원합니다! ⚾ 두산 베어스 파이팅! 🐻</p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JavaScript - 인터랙션
+         ============================================ -->
+    <script>
+        /* ============================================
+           1. 타이핑 효과 (Typing Animation)
+           ============================================ */
+        const typingTexts = [
+            "야구를 정말 사랑하는 학생입니다 ⚾",
+            "두산 베어스의 열혈 팬입니다 🐻",
+            "안재석 선수를 응원합니다 ⭐",
+            "국제학교 경험으로 시야가 넓습니다 🌍",
+            "활동적이고 긍정적입니다 💡",
+            "역사와 야구, 두 가지 열정을 가진 학생입니다"
+        ];
+
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.querySelector('.typing-effect');
+        const typingSpeed = 80;
+        const deletingSpeed = 40;
+        const pauseDuration = 3000;
+
+        /**
+         * 타이핑 효과 실행 함수
+         * 텍스트를 한 글자씩 입력했다가 삭제하는 효과
+         */
+        function typeText() {
+            const currentText = typingTexts[textIndex];
+
+            if (isDeleting) {
+                // 삭제 모드
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+
+                if (charIndex === 0) {
+                    // 완전히 삭제되면 다음 텍스트로 전환
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % typingTexts.length;
+                    setTimeout(typeText, 500);
+                    return;
+                }
+                setTimeout(typeText, deletingSpeed);
+            } else {
+                // 입력 모드
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+
+                if (charIndex === currentText.length) {
+                    // 전체 입력 완료 시 삭제 모드로 전환
+                    isDeleting = true;
+                    setTimeout(typeText, pauseDuration);
+                    return;
+                }
+                setTimeout(typeText, typingSpeed);
+            }
+        }
+
+        /**
+         * 타이핑 효과 시작
+         */
+        typeText();
+
+        /* ============================================
+           2. 스크롤 감지 애니메이션
+           ============================================ */
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        /**
+         * Intersection Observer를 이용한 스크롤 애니메이션
+         * 요소가 뷰포트에 진입할 때 fade-in 클래스 적용
+         */
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // 요소가 화면에 들어오면 visible 클래스 추가
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // 모든 fade-in 요소에 observer 적용
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        /* ============================================
+           3. 부드러운 스크롤 (Chrome, Safari, Edge)
+           ============================================ */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        /* ============================================
+           4. 페이지 로드 시 애니메이션 초기화
+           ============================================ */
+        window.addEventListener('load', function() {
+            // 초기 fade-in 요소들 감지
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
